@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALEXCRAFT 品牌颜色与包装投票选择</title>
+    <style>
+      :root {
+        --paper: #f7f2e8;
+        --paper-2: #fffdf8;
+        --ink: #171d1b;
+        --muted: rgba(23, 29, 27, 0.64);
+        --faint: rgba(23, 29, 27, 0.38);
+        --line: rgba(23, 29, 27, 0.12);
+        --gold: #a9854f;
+        --gold-deep: #7b623e;
+        --green: #22342c;
+        --rose: #b9867b;
+        --shadow: 0 28px 70px rgba(48, 38, 24, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          linear-gradient(rgba(23, 29, 27, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 29, 27, 0.035) 1px, transparent 1px),
+          var(--paper);
+        background-size: 88px 88px;
+        font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .serif {
+        font-family: Georgia, "Times New Roman", "SimSun", serif;
+      }
+
+      .shell {
+        width: min(1520px, calc(100% - 56px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(247, 242, 232, 0.88);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .brand {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-mark {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--gold);
+        box-shadow: 18px 0 0 var(--green), 36px 0 0 var(--rose);
+      }
+
+      .brand span {
+        font-size: 17px;
+        letter-spacing: 0.18em;
+      }
+
+      .links {
+        display: flex;
+        gap: 30px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .links a {
+        text-decoration: none;
+      }
+
+      .hero {
+        min-height: 560px;
+        display: grid;
+        align-items: center;
+        padding: 92px 0 84px;
+      }
+
+      .eyebrow {
+        margin: 0 0 20px;
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 30px;
+        font-size: clamp(56px, 9vw, 150px);
+        font-weight: 400;
+        line-height: 0.9;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-copy {
+        border-left: 1px solid var(--line);
+        padding-left: 34px;
+      }
+
+      .hero-copy p:last-child {
+        max-width: 860px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 2;
+      }
+
+      .summary-card {
+        border: 1px solid var(--line);
+        background: rgba(255, 253, 248, 0.68);
+        box-shadow: var(--shadow);
+      }
+
+      .summary-card img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .summary-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .summary-meta div {
+        min-height: 128px;
+        padding: 22px;
+        border-right: 1px solid var(--line);
+      }
+
+      .summary-meta div:last-child {
+        border-right: 0;
+      }
+
+      .summary-meta strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 26px;
+        font-weight: 400;
+      }
+
+      .summary-meta span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+        gap: 66px;
+        padding: 96px 0 44px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(42px, 6vw, 86px);
+        font-weight: 400;
+        line-height: 0.98;
+      }
+
+      .section-head p:last-child {
+        max-width: 760px;
+        margin: 36px 0 0;
+        color: var(--muted);
+        line-height: 2;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 0 34px;
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill,
+      .copy-btn,
+      .vote-btn,
+      .open-btn {
+        border: 1px solid var(--line);
+        background: rgba(255, 253, 248, 0.82);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 11px 17px;
+        text-decoration: none;
+        transition: 0.2s ease;
+      }
+
+      .pill {
+        font-size: 13px;
+      }
+
+      .pill.active,
+      .pill:hover,
+      .vote-btn:hover,
+      .vote-btn.selected,
+      .open-btn:hover,
+      .copy-btn:hover {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .copy-btn {
+        white-space: nowrap;
+      }
+
+      .scheme-list {
+        display: grid;
+        gap: 64px;
+      }
+
+      .scheme {
+        display: grid;
+        grid-template-columns: minmax(360px, 0.74fr) minmax(0, 1.26fr);
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .color-panel,
+      .preview-panel,
+      .font-card {
+        border: 1px solid var(--line);
+        background: rgba(255, 253, 248, 0.82);
+        box-shadow: var(--shadow);
+      }
+
+      .color-panel {
+        min-height: 760px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .panel-head {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 22px 26px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .panel-head small {
+        display: block;
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .panel-head b {
+        font-weight: 500;
+      }
+
+      .color-shot {
+        width: 100%;
+        height: 100%;
+        min-height: 510px;
+        object-fit: cover;
+        object-position: center top;
+        background: #f4eee3;
+      }
+
+      .vote-footer {
+        padding: 22px 24px;
+        border-top: 1px solid var(--line);
+      }
+
+      .scheme-title {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .scheme-title h3 {
+        margin: 0;
+        font-size: clamp(28px, 3vw, 42px);
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .scheme-title span {
+        color: var(--gold);
+        font-size: 13px;
+        letter-spacing: 0.16em;
+      }
+
+      .vote-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .vote-count {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .preview-stack {
+        display: grid;
+        gap: 28px;
+      }
+
+      .preview-panel {
+        min-height: 366px;
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+
+      .preview-panel.tall {
+        min-height: 408px;
+      }
+
+      .image-button {
+        border: 0;
+        padding: 0;
+        background: #f1eadf;
+        overflow: hidden;
+      }
+
+      .image-button img {
+        width: 100%;
+        height: 100%;
+        min-height: 286px;
+        object-fit: contain;
+        padding: 18px;
+        transition: transform 0.55s ease;
+      }
+
+      .image-button:hover img {
+        transform: scale(1.018);
+      }
+
+      .fonts {
+        padding-bottom: 118px;
+      }
+
+      .font-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .font-card {
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        min-height: 520px;
+      }
+
+      .font-preview {
+        border: 0;
+        padding: 0;
+        background: #f1eadf;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+      }
+
+      .font-preview img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        padding: 16px;
+        transition: transform 0.5s ease;
+      }
+
+      .font-preview:hover img {
+        transform: scale(1.025);
+      }
+
+      .font-card .vote-footer {
+        border-top: 0;
+        align-self: end;
+      }
+
+      .font-title {
+        padding: 22px 24px 0;
+      }
+
+      .font-title h3 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 400;
+      }
+
+      .font-title p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: none;
+        grid-template-rows: auto 1fr auto;
+        background: rgba(10, 12, 12, 0.94);
+        color: #fff;
+      }
+
+      .lightbox.open {
+        display: grid;
+      }
+
+      .lightbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 22px;
+      }
+
+      .lightbar button,
+      .lightbar a {
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        padding: 10px 16px;
+        text-decoration: none;
+      }
+
+      .stage {
+        display: grid;
+        place-items: center;
+        overflow: auto;
+        padding: 16px 28px;
+      }
+
+      .stage img {
+        max-width: none;
+        width: min(92vw, 1700px);
+        height: auto;
+        transform-origin: center center;
+      }
+
+      .caption {
+        padding: 0 24px 28px;
+        text-align: center;
+      }
+
+      .caption h3 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 400;
+      }
+
+      .caption p {
+        margin: 8px 0 0;
+        color: rgba(255, 255, 255, 0.68);
+      }
+
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 100;
+        transform: translateY(18px);
+        opacity: 0;
+        pointer-events: none;
+        border: 1px solid var(--line);
+        background: var(--ink);
+        color: #fff;
+        padding: 13px 18px;
+        border-radius: 999px;
+        transition: 0.24s ease;
+      }
+
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      @media (max-width: 1120px) {
+        .section-head,
+        .scheme {
+          grid-template-columns: 1fr;
+        }
+
+        .font-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          width: min(100% - 28px, 1520px);
+        }
+
+        .links {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 64px 0 58px;
+        }
+
+        .hero-copy {
+          padding-left: 22px;
+        }
+
+        .summary-meta,
+        .font-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-meta div {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .summary-meta div:last-child {
+          border-bottom: 0;
+        }
+
+        .controls,
+        .vote-actions {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .color-panel {
+          min-height: 620px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell nav">
+        <a class="brand" href="#top">
+          <i class="brand-mark"></i>
+          <span class="serif">ALEXCRAFT</span>
+        </a>
+        <nav class="links">
+          <a href="#schemes">颜色方案</a>
+          <a href="#fonts">字体选择</a>
+          <a href="#result">投票结果</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="shell hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Brand Color Vote & Visual Showcase</p>
+          <h1 class="serif">ALEXCRAFT</h1>
+          <p>
+            本页面用于客户和团队快速对比品牌颜色方向。每套方案对应一张颜色选择、一组包装展示和一个网站效果预览，可直接点击投票选择，并在页面底部补充字体方向判断。
+          </p>
+        </div>
+      </section>
+
+      <section id="schemes" class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section 01</p>
+            <h2 class="serif">颜色选择投票</h2>
+          </div>
+          <p>
+            排版按照“颜色选择 + 包装展示 + 网站效果”的三段式对应关系展开。左侧用于判断 Logo 与品牌色，右侧用于判断包装落地和网页氛围是否一致。
+          </p>
+        </div>
+        <div class="controls">
+          <div class="filter-pills" id="schemePills"></div>
+          <button class="copy-btn" id="copyResult" type="button">复制当前投票结果</button>
+        </div>
+        <div class="scheme-list" id="schemeList"></div>
+      </section>
+
+      <section id="fonts" class="shell fonts">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Section 02</p>
+            <h2 class="serif">字体选择投票</h2>
+          </div>
+          <p>
+            字体方向作为品牌气质的最后确认项。建议优先考虑识别度、奢华感、包装适配度和电商页面可读性，再进行最终选择。
+          </p>
+        </div>
+        <div class="font-grid" id="fontGrid"></div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lightbar">
+        <button type="button" id="zoomOut">缩小</button>
+        <div>
+          <button type="button" id="zoomIn">放大</button>
+          <a id="downloadOriginal" href="#" download>下载原图</a>
+          <button type="button" id="closeLightbox">关闭</button>
+        </div>
+      </div>
+      <div class="stage">
+        <img id="lightImage" alt="" />
+      </div>
+      <div class="caption">
+        <h3 class="serif" id="lightTitle"></h3>
+        <p id="lightDesc"></p>
+      </div>
+    </div>
+    <div class="toast" id="toast">已记录选择</div>
+
+    <script>
+      const schemes = [
+        {
+          id: 1,
+          name: "沙岩黄铜",
+          tag: "温润标准款",
+          tone: "温暖、自然、适合长期品牌系统",
+          color: "assets/colors/color-1.jpg",
+          pack: "assets/packaging/package-1.png",
+          web: "assets/web/web-1.jpg",
+        },
+        {
+          id: 2,
+          name: "柔光香槟",
+          tag: "经典高级感",
+          tone: "干净、轻奢、适合主品牌官网与礼盒",
+          color: "assets/colors/color-2.jpg",
+          pack: "assets/packaging/package-2.png",
+          web: "assets/web/web-2.jpg",
+        },
+        {
+          id: 3,
+          name: "玫瑰可可",
+          tag: "柔和礼赠线",
+          tone: "亲和、细腻、适合女性礼品与节日系列",
+          color: "assets/colors/color-3.jpg",
+          pack: "assets/packaging/package-3.png",
+          web: "assets/web/web-3.jpg",
+        },
+        {
+          id: 4,
+          name: "深海孔雀蓝",
+          tag: "高识别包装线",
+          tone: "精致、清晰、适合差异化礼盒与社媒视觉",
+          color: "assets/colors/color-4.jpg",
+          pack: "assets/packaging/package-4.png",
+          web: "assets/web/web-4.jpg",
+        },
+        {
+          id: 5,
+          name: "奶油象牙金",
+          tag: "轻奢电商线",
+          tone: "明亮、舒展、适合网站首页和高频物料",
+          color: "assets/colors/color-5.jpg",
+          pack: "assets/packaging/package-5.png",
+          web: "assets/web/web-5.jpg",
+        },
+        {
+          id: 6,
+          name: "深墨绿金",
+          tag: "高端限定线",
+          tone: "沉稳、收藏感强，适合限定礼盒和高客单产品",
+          color: "assets/colors/color-6.jpg",
+          pack: "assets/packaging/package-6.png",
+          web: "assets/web/web-6.jpg",
+        },
+      ];
+
+      const fonts = [
+        ["字体方案 01", "经典衬线方向，偏正式、高级、适合珠宝品牌主视觉。", "assets/fonts/font-1.png"],
+        ["字体方案 02", "更纤细优雅，适合包装细节、吊牌和电商页标题。", "assets/fonts/font-2.png"],
+        ["字体方案 03", "识别更直接，适合中英文组合和移动端阅读。", "assets/fonts/font-3.png"],
+        ["字体方案 04", "风格更现代，适合品牌更新后的官网与社媒物料。", "assets/fonts/font-4.png"],
+      ];
+
+      const state = JSON.parse(localStorage.getItem("alexcraft-vote-state") || "{}");
+      const schemeList = document.getElementById("schemeList");
+      const schemePills = document.getElementById("schemePills");
+      const fontGrid = document.getElementById("fontGrid");
+      const toast = document.getElementById("toast");
+      const lightbox = document.getElementById("lightbox");
+      const lightImage = document.getElementById("lightImage");
+      const lightTitle = document.getElementById("lightTitle");
+      const lightDesc = document.getElementById("lightDesc");
+      const downloadOriginal = document.getElementById("downloadOriginal");
+      let zoom = 1;
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, (s) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[s]);
+      }
+
+      function saveState() {
+        localStorage.setItem("alexcraft-vote-state", JSON.stringify(state));
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1700);
+      }
+
+      function isSelected(type, id) {
+        return state[type] === String(id);
+      }
+
+      function vote(type, id, label) {
+        const value = String(id);
+        if (state[type] === value) {
+          delete state[type];
+          saveState();
+          render();
+          showToast(`已取消：${label}`);
+          return;
+        }
+
+        state[type] = value;
+        saveState();
+        render();
+        showToast(`已选择：${label}`);
+      }
+
+      function openLight(src, title, desc) {
+        zoom = 1;
+        lightImage.src = src;
+        lightImage.style.transform = "scale(1)";
+        lightTitle.textContent = title;
+        lightDesc.textContent = desc || "";
+        downloadOriginal.href = src;
+        downloadOriginal.download = src.split("/").pop();
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      }
+
+      function renderScheme(scheme) {
+        return `
+          <article class="scheme" id="scheme-${scheme.id}">
+            <div class="color-panel">
+              <div class="panel-head">
+                <div>
+                  <small>Color choice</small>
+                  <b>${String(scheme.id).padStart(2, "0")} / ${esc(scheme.tag)}</b>
+                </div>
+                <button class="open-btn" type="button" data-light="${scheme.color}" data-title="${esc(scheme.name)} 色彩选择" data-desc="${esc(scheme.tone)}">放大</button>
+              </div>
+              <button class="image-button" type="button" data-light="${scheme.color}" data-title="${esc(scheme.name)} 色彩选择" data-desc="${esc(scheme.tone)}">
+                <img class="color-shot" src="${scheme.color}" alt="${esc(scheme.name)} 色彩选择" loading="lazy" />
+              </button>
+              <div class="vote-footer">
+                <div class="scheme-title">
+                  <div>
+                    <span>方案 ${String(scheme.id).padStart(2, "0")}</span>
+                    <h3 class="serif">${esc(scheme.name)}</h3>
+                  </div>
+                </div>
+                <div class="vote-actions">
+                  <button class="vote-btn ${isSelected("scheme", scheme.id) ? "selected" : ""}" type="button" data-vote-type="scheme" data-vote-id="${scheme.id}" data-vote-label="${esc(scheme.name)}">
+                    ${isSelected("scheme", scheme.id) ? "已选择此颜色 · 点击取消" : "投票选择此颜色"}
+                  </button>
+                  <span class="vote-count">${esc(scheme.tone)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="preview-stack">
+              <div class="preview-panel">
+                <div class="panel-head">
+                  <div>
+                    <small>Packaging showcase</small>
+                    <b>对应包装展示</b>
+                  </div>
+                  <button class="open-btn" type="button" data-light="${scheme.pack}" data-title="${esc(scheme.name)} 包装展示" data-desc="对应色彩系统的包装落地效果">查看大图</button>
+                </div>
+                <button class="image-button" type="button" data-light="${scheme.pack}" data-title="${esc(scheme.name)} 包装展示" data-desc="对应色彩系统的包装落地效果">
+                  <img src="${scheme.pack}" alt="${esc(scheme.name)} 包装展示" loading="lazy" />
+                </button>
+              </div>
+              <div class="preview-panel tall">
+                <div class="panel-head">
+                  <div>
+                    <small>Website preview</small>
+                    <b>网站效果展示</b>
+                  </div>
+                  <button class="open-btn" type="button" data-light="${scheme.web}" data-title="${esc(scheme.name)} 网站效果" data-desc="首页、电商页面与品牌视觉气质参考">查看大图</button>
+                </div>
+                <button class="image-button" type="button" data-light="${scheme.web}" data-title="${esc(scheme.name)} 网站效果" data-desc="首页、电商页面与品牌视觉气质参考">
+                  <img src="${scheme.web}" alt="${esc(scheme.name)} 网站效果" loading="lazy" />
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderFont(font, index) {
+        const id = index + 1;
+        return `
+          <article class="font-card">
+            <button class="font-preview" type="button" data-light="${font[2]}" data-title="${esc(font[0])}" data-desc="${esc(font[1])}">
+              <img src="${font[2]}" alt="${esc(font[0])}" loading="lazy" />
+            </button>
+            <div class="font-title">
+              <h3 class="serif">${esc(font[0])}</h3>
+              <p>${esc(font[1])}</p>
+            </div>
+            <div class="vote-footer">
+              <div class="vote-actions">
+                <button class="vote-btn ${isSelected("font", id) ? "selected" : ""}" type="button" data-vote-type="font" data-vote-id="${id}" data-vote-label="${esc(font[0])}">
+                  ${isSelected("font", id) ? "已选择此字体 · 点击取消" : "投票选择此字体"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function render() {
+        schemePills.innerHTML = schemes
+          .map((scheme) => `<a class="pill ${isSelected("scheme", scheme.id) ? "active" : ""}" href="#scheme-${scheme.id}">${String(scheme.id).padStart(2, "0")} ${esc(scheme.name)}</a>`)
+          .join("");
+        schemeList.innerHTML = schemes.map(renderScheme).join("");
+        fontGrid.innerHTML = fonts.map(renderFont).join("");
+      }
+
+      document.addEventListener("click", (event) => {
+        const voteBtn = event.target.closest("[data-vote-type]");
+        if (voteBtn) {
+          vote(voteBtn.dataset.voteType, voteBtn.dataset.voteId, voteBtn.dataset.voteLabel);
+          return;
+        }
+        const lightTarget = event.target.closest("[data-light]");
+        if (lightTarget) {
+          openLight(lightTarget.dataset.light, lightTarget.dataset.title, lightTarget.dataset.desc);
+        }
+      });
+
+      document.getElementById("copyResult").addEventListener("click", async () => {
+        const chosenScheme = schemes.find((item) => String(item.id) === state.scheme);
+        const chosenFont = fonts[Number(state.font) - 1];
+        const text = [
+          "ALEXCRAFT 品牌视觉投票结果",
+          `颜色方案：${chosenScheme ? `${String(chosenScheme.id).padStart(2, "0")} ${chosenScheme.name}` : "未选择"}`,
+          `字体方案：${chosenFont ? chosenFont[0] : "未选择"}`,
+        ].join("\\n");
+
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("投票结果已复制");
+        } catch {
+          showToast(text);
+        }
+      });
+
+      document.getElementById("closeLightbox").addEventListener("click", () => {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      });
+
+      document.getElementById("zoomIn").addEventListener("click", () => {
+        zoom = Math.min(4, zoom + 0.25);
+        lightImage.style.transform = `scale(${zoom})`;
+      });
+
+      document.getElementById("zoomOut").addEventListener("click", () => {
+        zoom = Math.max(0.5, zoom - 0.25);
+        lightImage.style.transform = `scale(${zoom})`;
+      });
+
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) document.getElementById("closeLightbox").click();
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") document.getElementById("closeLightbox").click();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
